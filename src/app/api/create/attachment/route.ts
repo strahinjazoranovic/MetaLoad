@@ -1,22 +1,14 @@
 import { NextResponse } from "next/server";
-import { Pool } from "pg";
-
-const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT ? parseInt(process.env.DB_PORT, 10) : 5432,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-});
+import pool from "@/../lib/dbConnecetion";
 
 export async function POST(request: Request) {
   const client = await pool.connect();
 
   try {
-    const { name, type } = await request.json();
+    const { name, type_id } = await request.json();
 
     // Basic validation
-    if (!name || !type) {
+    if (!name || !type_id) {
       return NextResponse.json(
         { error: "Name and type are required" },
         { status: 400 },
@@ -25,8 +17,8 @@ export async function POST(request: Request) {
 
     // Optional: prevent duplicates
     const existing = await client.query(
-      "SELECT id FROM attachments WHERE name = $1 AND type = $2",
-      [name, type],
+      "SELECT id FROM attachments WHERE name = $1 AND type_id = $2",
+      [name, type_id],
     );
 
     if (existing.rows.length > 0) {
@@ -38,8 +30,8 @@ export async function POST(request: Request) {
 
     // Insert attachment
     const result = await client.query(
-      "INSERT INTO attachments (name, type) VALUES ($1, $2) RETURNING id",
-      [name, type],
+      "INSERT INTO attachments (name, type_id) VALUES ($1, $2) RETURNING id",
+      [name, type_id],
     );
 
     return NextResponse.json({

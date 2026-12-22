@@ -9,31 +9,39 @@ const pool = new Pool({
   database: process.env.DB_NAME,
 });
 
-export const config = {
-  api: { bodyParser: false },
-};
-
 export async function POST(req: Request) {
   const client = await pool.connect();
+
   try {
-    // Use the Web API formData() method
     const formData = await req.formData();
     const name = formData.get("name")?.toString() || "";
-    const game = formData.get("game")?.toString() || "";
-    const username = formData.get("username")?.toString() || "";
-    const imageFile = formData.get("image") as File | null;
+    const games = formData.get("game")?.toString() || "";
+    const tier_id = formData.get("tier_id")?.toString() || "";
+    const type_id = formData.get("type_id")?.toString() || "";
+    const created_at = formData.get("created_at")?.toString() || "";
+    const imageUrlValue = formData.get("image_url");
 
-    if (!name || !game || !username || !imageFile) {
+    const image_url =
+      typeof imageUrlValue === "string" ? imageUrlValue.trim() : "";
+
+    // Validate all fields
+    if (!name || !games || !tier_id || !image_url || !type_id) {
       return NextResponse.json(
         { error: "All fields are required" },
         { status: 400 },
       );
     }
 
+    const parsedTierId = Number(tier_id);
+
+    if (!Number.isInteger(parsedTierId) || parsedTierId <= 0) {
+      return NextResponse.json({ error: "Invalid tier ID" }, { status: 400 });
+    }
+
     // Prevent duplicates
     const existing = await client.query(
       "SELECT id FROM guns WHERE name=$1 AND game=$2",
-      [name, game],
+      [name, games],
     );
 
     if (existing.rows.length > 0) {
@@ -43,9 +51,13 @@ export async function POST(req: Request) {
       );
     }
 
+    // iamgeUrl is currently missing here and should be added before commit
     const result = await client.query(
-      "INSERT INTO guns (name, game, username, photos) VALUES ($1, $2, $3, $4) RETURNING id",
-      [name, game, username, imageFile.name],
+      `INSERT INTO guns
+      (name, game, tier_id, type_id, image_url, created_at)
+      VALUES ($1, $2, $3, $4, $5, $6)
+      RETURNING id`,
+      [name, games, Number(tier_id), Number(type_id), image_url, created_at],
     );
 
     return NextResponse.json({ success: true, id: result.rows[0].id });

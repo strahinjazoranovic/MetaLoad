@@ -71,12 +71,7 @@ MetaLoad/
 ├── next.config.ts
 ├── package.json
 ├── postcss.config.mjs
-├── public/
-│   └── images/
-│       ├── ames85.avif
-│       ├── c9.avif
-│       ├── cypher91.avif
-│       └── avalon.png
+├── public/images
 ├── src/
 │   ├── app/
 │   │   ├── api/

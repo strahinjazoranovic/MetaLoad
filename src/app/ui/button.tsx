@@ -7,16 +7,18 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-red-600 text-white shadow-sm transition-transform duration-300 hover:-translate-y-[2px] cursor-pointer",
+          "bg-amber-400 text-white shadow-sm transition-transform duration-300 hover:-translate-y-[2px] cursor-pointer active:-translate-y-[1px]",
         destructive:
-          "bg-red-400 text-white shadow-sm transition-transform duration-300 hover:-translate-y-[2px] cursor-pointer focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+          "bg-red-600 text-white shadow-sm transition-transform duration-300 hover:-translate-y-[2px] cursor-pointer focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 active:-translate-y-[1px]",
+        confirm:
+          "bg-green-700 text-white shadow-sm transition-transform duration-300 hover:-translate-y-[2px] cursor-pointer focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 active:-translate-y-[1px]",
         outline:
-          "border border-input bg-background shadow-sm hover:bg-accent transition-transform duration-300 hover:-translate-y-[2px]",
+          "border border-input bg-background shadow-sm hover:bg-accent transition-transform duration-300 hover:-translate-y-[2px] active:-translate-y-[1px]",
         secondary:
-          "bg-black text-white shadow-sm transition-transform duration-300 hover:-translate-y-[2px] cursor-pointer",
+          "bg-black text-white shadow-sm transition-transform duration-300 hover:-translate-y-[2px] cursor-pointer active:-translate-y-[1px]",
         ghost:
           "transition-transform duration-300 hover:-translate-y-[2px] hover:bg-zinc-200",
-        link: "text-[#1b1b18] underline-offset-4 transition-transform duration-300 hover:-translate-y-[2px] cursor-pointer",
+        link: "underline underline-offset-4 transition-transform duration-300 hover:-translate-y-[2px] cursor-pointer",
       },
       size: {
         default: "h-11 px-4 py-2 has-[>svg]:px-3",

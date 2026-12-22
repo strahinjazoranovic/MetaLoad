@@ -18,12 +18,18 @@ export async function GET(request: Request) {
     const type = searchParams.get("type");
 
     // Fetch attachments
-    let query = "SELECT id, name, type FROM attachments";
+    let query = `SELECT
+        attachments.id,
+        attachments.name,
+        attachment_types.name AS type
+        FROM attachments
+        JOIN attachment_types
+        ON attachments.type_id = attachment_types.id`;
     let values: any[] = [];
 
     // If a type filter is provided, add it to the query
     if (type) {
-      query += " WHERE type = $1";
+      query += " WHERE attachment_types.name = $1";
       values.push(type);
     }
 
